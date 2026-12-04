@@ -1,3 +1,4 @@
+
 import React, { useCallback, useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Sparkles, Eye, Clock, ArrowRight } from 'lucide-react';
@@ -11,10 +12,13 @@ import EnergyCapsule from './components/EnergyCapsule';
 // Target: December 5, 2026, 00:00:00 Asia/Dhaka (GMT+06:00)
 const TARGET_TIMESTAMP = Date.parse('2026-12-05T00:00:00+06:00');
 const TOTAL_BULBS = 12;
+
 const WHISPERS = [
-  'Some stars shine quietly from afar...',
-  'Tap the night sky to spark a shooting star.',
-  'A quiet midnight built just for you, Tara.',
+  'Some wishes are quietly made, from a distance...',
+  'May your days be as beautiful as the flowers you love.',
+  'Not every beautiful feeling needs to be spoken.',
+  'Some people make ordinary days feel a little more special.',
+  'Wishing you a life filled with quiet joy and endless blooms.',
 ];
 
 function getRemainingTime() {
@@ -143,7 +147,7 @@ export default function App() {
               <div className="w-full vision-glass vision-specular rounded-3xl p-6 sm:p-8 text-center">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full vision-glass-subtle text-[11px] font-mono uppercase tracking-widest text-sky-300 mb-4">
                   <Clock className="w-3.5 h-3.5 text-sky-400" />
-                  <span>Dec 5, 2026 · Asia/Dhaka (GMT+6)</span>
+                  <span>Dec 5, 2026 · A Day to Celebrate</span>
                 </div>
 
                 {countdown.reached ? (
@@ -153,19 +157,20 @@ export default function App() {
                     className="py-3"
                   >
                     <h1 className="font-display text-2xl sm:text-3xl font-bold bg-gradient-to-r from-amber-200 via-amber-300 to-sky-200 bg-clip-text text-transparent drop-shadow-[0_0_24px_rgba(251,191,36,0.45)]">
-                      It&apos;s December 5th — Happy Birthday, Tara!
+                      Happy Birthday, Tara! 🌸
                     </h1>
                     <p className="mt-2.5 text-sm text-slate-300/85">
-                      The midnight gate is open. Ready to light up the horizon?
+                      May this new chapter bring you peace, happiness,
+                      and all the beautiful things your heart deserves.
                     </p>
                   </motion.div>
                 ) : (
                   <>
                     <h1 className="font-display text-xl sm:text-2xl font-semibold text-white tracking-tight">
-                      Until Tara&apos;s Midnight
+                      A Midnight for Tara
                     </h1>
                     <p className="mt-1 text-xs sm:text-sm text-slate-300/75">
-                      Counting down to December 5th in Dhaka
+                      Some days are special, simply because you were born.
                     </p>
 
                     {/* 4-Unit Countdown Grid */}
@@ -211,8 +216,8 @@ export default function App() {
                         <Sparkles className="w-4 h-4" />
                         <span>
                           {isIlluminating
-                            ? 'Illuminating the Horizon...'
-                            : 'Illuminate the Night'}
+                            ? 'Lighting Up Your Little Universe...'
+                            : 'Let the Night Bloom'}
                         </span>
                         {!isIlluminating && <ArrowRight className="w-4 h-4" />}
                       </button>

@@ -236,13 +236,40 @@ export default function StatsAnomalyCard({
 
           {/* Exact Required Statistical Text */}
           <p className="text-sm sm:text-[15px] leading-relaxed text-slate-200">
-            <span className="font-mono text-sky-300 font-medium">
-              Null Hypothesis (H₀):
+            {/* <span className="font-mono text-sky-300 font-medium">
+              Null Hypothesis (H₀): Just another ordinary person →
             </span>{' '}
             Just another ordinary person →{' '}
             <span className="text-amber-300 font-semibold">
-              Rejected (p &lt; 0.0001)
-            </span>
+           Rejected (p < 0.0001).
+            </span> */}
+            <p className="text-sm sm:text-[15px] leading-relaxed text-slate-200">
+  <span className="font-mono text-sky-300 font-medium">
+    Null Hypothesis (H₀):
+  </span>{" "}
+  Just another ordinary person →{" "}
+
+  <span className="text-amber-300 font-semibold">
+    Rejected (p &lt; 0.0001).
+  </span>
+
+  {" "}After observing her kindness, the calmness of the ocean,
+  and the resilience of the mountains, the null hypothesis is rejected.
+
+  <br /><br />
+
+  <span className="font-semibold text-sky-300">
+    Conclusion:
+  </span>{" "}
+  Among billions of people, some individuals are simply impossible
+  to describe with ordinary statistics.
+
+  <br />
+
+  <span className="italic text-amber-200">
+    Perhaps, Tara is one such rare exception. 🌸
+  </span>
+</p>
             . Statistically, finding someone with the calm of the ocean and
             resilience of the mountains is a 1-in-8-billion anomaly.
           </p>

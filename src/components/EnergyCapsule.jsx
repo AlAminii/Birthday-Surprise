@@ -8,11 +8,15 @@ const HOLD_DURATION_MS = 2500;
 
 // Cleanly segmented for staggered reveal while preserving the exact text
 const BENGALI_SEGMENTS = [
-  'Tara, আমাদের অনেকদিন কথা হয় না, তাই হয়তো এই ছোট্ট আয়োজনটা তোমার কাছে কিছুটা অপ্রত্যাশিত।',
-  'আমি শুধু চেয়েছিলাম তোমার জন্মদিনে এমন কিছু বানাতে, যা ঠিক তোমার মতোই ইউনিক আর স্পেশাল।',
-  'পাহাড়ের মতো দৃঢ়তা আর সমুদ্রের মতো প্রশান্তি নিয়ে তোমার সামনের দিনগুলো আরও সুন্দর হোক।',
-  'যদি কখনো সময় হয়, এক কাপ কফির আড্ডায় তোমার গল্প শুনতে চাইব।',
-  'শুভ জন্মদিন, তারা।',
+  'আসসালামু আলাইকুম, আশা করি ভালো আছেন। আমি-ও আলহামদুলিল্লাহ, ভালো আছি। যদিও আজ ফোনটা হারিয়ে যাওয়ায় মনটা একটু বিষণ্ণ, তবু জীবনের সব হারানোর মাঝেও কিছু বিশেষ দিন থাকে, যেগুলো নিজের মন খারাপের ঊর্ধ্বে উঠে উদ্‌যাপন করতে ইচ্ছে করে। আজ তেমনই একটি দিন।',
+
+  'জীবনের পাতা থেকে ঝরে গেল আরও একটি বছর। সময় তার নিজস্ব ছন্দে বয়ে চলে, সঙ্গে নিয়ে যায় কত স্মৃতি, কত গল্প, কত সুন্দর মুহূর্ত। নতুন এই বছরটিও আপনার জীবনে বয়ে আনুক অনাবিল আনন্দ, প্রশান্তি আর অফুরন্ত কল্যাণ।',
+
+  'ছোট্ট তারাটি যেন ছোট্টই থাকে—তার এই সরলতা, চঞ্চলতা আর মায়াভরা শিশুসুলভ স্বভাব নিয়েই। আন্টি, আঙ্কেল ও ভাইয়ার স্নেহ-ভালোবাসায় এভাবেই সবার আদরের হয়ে থাকুন। জীবনের প্রতিটি অধ্যায় হয়ে উঠুক আরও সুন্দর, আরও অর্থবহ।',
+
+  'আল্লাহ আপনার জীবনকে সুখ, সুস্থতা ও বরকতে পরিপূর্ণ করে দিন। এই প্রার্থনাই করি।',
+
+  'শুভ জন্মদিন, তারা। 🌸'
 ];
 
 function toGraphemes(text) {
@@ -23,6 +27,9 @@ function toGraphemes(text) {
   return Array.from(text);
 }
 
+const LETTER_PREVIEW = `${toGraphemes(BENGALI_SEGMENTS[0])
+  .slice(0, 30)
+  .join('')}…`;
 const PARAGRAPH_GRAPHEMES = BENGALI_SEGMENTS.map(toGraphemes);
 const TOTAL_GRAPHEMES = PARAGRAPH_GRAPHEMES.reduce((acc, arr) => acc + arr.length, 0);
 
@@ -162,7 +169,7 @@ export default function EnergyCapsule({ onReplay }) {
       });
     }, 24);
     return () => clearInterval(timer);
-  }, [envelopePhase]);
+  }, [envelopePhase, TOTAL_GRAPHEMES]);
 
   const handleOpenEnvelope = useCallback(() => {
     if (envelopePhase !== 'sealed') return;
@@ -402,7 +409,7 @@ export default function EnergyCapsule({ onReplay }) {
               >
                 <div className="w-12 h-1 rounded-full bg-amber-300/50 mb-2" />
                 <span className="font-bengali text-xs text-amber-200/80">
-                  শুভ জন্মদিন, তারা
+                  {LETTER_PREVIEW}
                 </span>
               </motion.div>
 

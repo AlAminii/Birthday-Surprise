@@ -7,19 +7,19 @@ import FinalWish from './FinalWish';
 const DREAM_FRAMES = [
   {
     id: '01',
-    src: '/images/tara-01.jpg',
+    src: 'https://ibb.co.com/whrW8wd5',
     caption: 'A quiet grace that softens the loudest room.',
     accent: 'border-sky-300/30 shadow-[0_18px_50px_rgba(56,189,248,0.14)]',
   },
   {
     id: '02',
-    src: '/images/tara-02.jpg',
+    src: 'https://ibb.co.com/FdjQ6kB',
     caption: 'Calm as the midnight tide, bright as starlight.',
     accent: 'border-purple-300/30 shadow-[0_18px_50px_rgba(192,132,252,0.14)]',
   },
   {
     id: '03',
-    src: '/images/tara-03.jpg',
+    src: 'https://ibb.co.com/Wpnwn8Gd',
     caption: 'Simply unforgettable, in every single frame.',
     accent: 'border-amber-300/30 shadow-[0_18px_50px_rgba(251,191,36,0.14)]',
   },
