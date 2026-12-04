@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-display: "Space Grotesk", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-bengali: "Hind Siliguri", "Plus Jakarta Sans", sans-serif;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #040711;
+    color: #f8fafc;
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: none;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(148, 163, 184, 0.25) transparent;
+  }
+
+  ::-webkit-scrollbar {
+    width: 4px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.25);
+    border-radius: 9999px;
+  }
+}
+
+/* Apple VisionOS-inspired dark frosted glassmorphism */
+.vision-glass {
+  background: linear-gradient(
+    145deg,
+    rgba(16, 26, 56, 0.58) 0%,
+    rgba(10, 17, 40, 0.44) 100%
+  );
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow:
+    0 24px 60px -16px rgba(2, 6, 23, 0.78),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.18),
+    inset 0 -1px 0 0 rgba(255, 255, 255, 0.04);
+}
+
+.vision-glass-subtle {
+  background: rgba(10, 17, 40, 0.42);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
+}
+
+/* Specular glare highlight */
+.vision-specular {
+  position: relative;
+  overflow: hidden;
+}
+.vision-specular::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    600px circle at var(--mouse-x, 50%) var(--mouse-y, 0%),
+    rgba(255, 255, 255, 0.08),
+    transparent 45%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Bulb flicker animation */
+@keyframes bulb-flicker {
+  0%, 100% {
+    opacity: 1;
+    filter: brightness(1);
+  }
+  48% {
+    opacity: 0.96;
+    filter: brightness(0.95);
+  }
+  50% {
+    opacity: 0.88;
+    filter: brightness(0.86);
+  }
+  52% {
+    opacity: 0.98;
+    filter: brightness(1.04);
+  }
+}
+
+.animate-bulb-flicker {
+  animation: bulb-flicker 4.5s ease-in-out infinite;
+}
+
+@keyframes balloon-rise {
+  0% {
+    transform: translate3d(0, 100px, 0) scale(0.85);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.95;
+  }
+  50% {
+    transform: translate3d(var(--sway, 16px), -52vh, 0) scale(1.03);
+    opacity: 0.92;
+  }
+  88% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(calc(var(--sway, 16px) * -0.5), -115vh, 0) scale(0.95);
+    opacity: 0;
+  }
+}
+
+.animate-balloon-rise {
+  animation-name: balloon-rise;
+  animation-timing-function: ease-out;
+  animation-fill-mode: forwards;
+}
+
+.font-bengali {
+  font-family: var(--font-bengali);
+}
