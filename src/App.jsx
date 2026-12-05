@@ -2,6 +2,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Sparkles, Eye, Clock, ArrowRight } from 'lucide-react';
+import { Analytics } from '@vercel/analytics/react';
 import StringLights from './components/StringLights';
 import InteractiveCanvas from './components/InteractiveCanvas';
 import CandleCake from './components/CandleCake';
@@ -278,6 +279,7 @@ export default function App() {
           )}
         </AnimatePresence>
       </main>
+      <Analytics />
     </div>
   );
 }
