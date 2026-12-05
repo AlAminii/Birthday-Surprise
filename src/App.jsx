@@ -2,6 +2,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Sparkles, Eye, Clock, ArrowRight } from 'lucide-react';
+import { Analytics } from '@vercel/analytics/react';
 import StringLights from './components/StringLights';
 import InteractiveCanvas from './components/InteractiveCanvas';
 import CandleCake from './components/CandleCake';
@@ -226,16 +227,19 @@ export default function App() {
                 </AnimatePresence>
               </div>
 
-              {/* Always-available subtle Preview Experience button below the countdown card */}
+              {/* Always-available Preview Experience button below the countdown card */}
               {!countdown.reached && !previewUnlocked && (
-                <button
+                <motion.button
                   type="button"
+                  whileHover={{ scale: 1.03 }}
+                  whileTap={{ scale: 0.97 }}
                   onClick={() => setPreviewUnlocked(true)}
-                  className="mt-5 inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-medium text-slate-400 hover:text-sky-200 vision-glass-subtle border border-white/10 hover:border-sky-300/35 transition cursor-pointer"
+                  className="mt-5 inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl vision-glass border border-sky-400/45 text-xs sm:text-sm font-semibold text-sky-100 hover:text-white hover:border-sky-300/75 shadow-[0_0_24px_rgba(56,189,248,0.22)] transition cursor-pointer"
                 >
-                  <Eye className="w-3.5 h-3.5" />
+                  <Eye className="w-4 h-4 text-sky-300" />
                   <span>Preview Experience</span>
-                </button>
+                  <ArrowRight className="w-3.5 h-3.5 text-amber-300" />
+                </motion.button>
               )}
 
               {/* Rotating Poetic Whisper */}
@@ -278,6 +282,7 @@ export default function App() {
           )}
         </AnimatePresence>
       </main>
+      <Analytics />
     </div>
   );
 }
